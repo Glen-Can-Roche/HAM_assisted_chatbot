@@ -1,0 +1,210 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{balance}
+
+\begin{document}
+
+\title{A Local-First Intelligent Assistant for Amateur Radio Operations\\
+\large Design and Evaluation of a Multi-Tool Ham Radio Chatbot}
+
+\author{\IEEEauthorblockN{First Author}
+\IEEEauthorblockA{\textit{Department or Organization} \\
+City, Country \\
+email@domain.com}
+\and
+\IEEEauthorblockN{Second Author}
+\IEEEauthorblockA{\textit{Department or Organization} \\
+City, Country \\
+email@domain.com}}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a local-first intelligent assistant for amateur radio operators that combines rule-based natural language handling, optional cloud augmentation, and an operations toolkit in a single desktop interface. The system supports Q-code interpretation, band and propagation guidance, regional operating reminders, callsign exchange templates, Morse code encoding/decoding, offline speech tools, and local record-keeping for contacts and net sessions. Unlike generic chat interfaces, the assistant is designed for practical on-air workflows, including contest operation, repeater memory cards, QSL and award tracking, and transcript-backed QSO logging. The architecture prioritizes resilience and privacy by making core features available offline, while allowing optional fallback responses through Gemini for open-ended questions. We describe the design, implementation, and a reproducible evaluation protocol for correctness, responsiveness, and usability in amateur radio scenarios. The resulting system demonstrates that a lightweight Python desktop assistant can deliver meaningful operational decision support without requiring persistent cloud dependence.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Amateur radio, intelligent assistant, offline NLP, human-computer interaction, operations support, software-defined radio workflow
+\end{IEEEkeywords}
+
+\section{Introduction}
+Amateur radio operators regularly balance procedural communication, technical decision-making, and regulatory awareness during real-time operation. Common activities include selecting suitable bands by time and propagation, managing standard phraseology, maintaining logs, and coordinating net or contest sessions. Existing chat assistants often provide broad language capability but are not specialized for radio operation and may depend heavily on cloud connectivity.
+
+This work introduces a local-first ham radio assistant that integrates domain-specific language handling and operations tooling into a desktop GUI. The project targets three practical requirements: (1) offline availability for core operator workflows, (2) explainable responses through deterministic rule paths for known intents, and (3) optional large-language-model augmentation only when local knowledge is insufficient.
+
+The design is motivated by practical and regulatory constraints in amateur operation, where procedure consistency and communication reliability are important \cite{arrl2023,ituRR}.
+
+The main contributions are:
+\begin{enumerate}
+    \item A modular architecture combining intent detection, rule knowledge, and optional cloud fallback for open-ended queries.
+    \item An operations toolkit that extends beyond chat, including QSO logging, net control session management, repeater directory utilities, contest support, propagation/grayline helpers, and QSL/award tracking.
+    \item A local audio and Morse subsystem supporting text-to-Morse, Morse-to-text, offline text-to-speech, and offline speech transcription with quality hints.
+    \item A reproducible conference-paper-ready package with implementation details and an evaluation framework suitable for further empirical study.
+\end{enumerate}
+
+\section{Related Work}
+Domain assistants for technical operations generally follow one of two approaches: broad language models with limited deterministic tooling, or narrowly scripted systems with constrained interaction flexibility. In amateur radio contexts, operator software traditionally focuses on logging, propagation lookup, or digital modes as separate tools rather than integrated conversational support.
+
+Recent local speech and NLP libraries have improved feasibility of privacy-preserving assistants on consumer hardware. For example, Vosk enables offline automatic speech recognition \cite{vosk}, and lightweight Python stacks can support desktop-first interaction through Tkinter-based interfaces \cite{tkinterdocs}. Rule-driven conversational systems remain compelling for domains that value predictable behavior and bounded intent spaces \cite{jurafsky2023}.
+
+Human-factor evaluation for operator-facing tools typically includes both objective task metrics and subjective workload indicators such as NASA-TLX \cite{nasa_tlx}. However, fewer systems explicitly unify operating reminders, communication templates, and multi-role session management for live radio workflows.
+
+Our approach occupies a middle ground: deterministic local handling for high-frequency operational intents, with optional cloud assistance for long-tail questions.
+
+\section{System Design}
+\subsection{Architecture Overview}
+The assistant follows a layered processing pipeline:
+\begin{enumerate}
+    \item User input is captured through a Tkinter GUI and routed to the chatbot core.
+    \item A lightweight intent detector classifies requests (e.g., Q-code, band info, etiquette, callsign templates, regional rules, follow-up).
+    \item Rule-based handlers return grounded responses using local knowledge and policy mappings.
+    \item If no local match exists and a key is configured, an optional Gemini client generates fallback answers.
+    \item Auxiliary modules provide specialized functionality (audio, logbook, operations toolkit).
+\end{enumerate}
+
+The local-first path ensures that core behavior remains available without internet connectivity.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.95\columnwidth}{
+\centering
+\textbf{Input Layer} (GUI text/audio) $\rightarrow$ \textbf{Intent Layer} (local NLP) $\rightarrow$ \textbf{Deterministic Handlers} (Q-code/band/rules/templates)\\[3pt]
+$\downarrow$ no local match\\[3pt]
+\textbf{Optional Cloud Fallback} (Gemini) $\rightarrow$ Response\\[3pt]
+\textbf{Side Modules:} Logbook, Net Control, Repeater, Contest, QSL/Awards, Morse/Audio
+}}
+\caption{High-level processing architecture of the proposed assistant.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Core Knowledge and Intent Handling}
+The system maintains dictionaries and rules for Q-codes, amateur bands, keyword help, regional aliases, and contextual band recommendation logic. Session-level context retains recent topic state to support follow-up questions without full user restatement.
+
+Band recommendation combines user goal (DX, local, general) and inferred time window (day/night, UTC-based) to produce concise ranked suggestions with rationale.
+
+\subsection{Operations Toolkit Modules}
+Beyond conversation, the software exposes operator workflows via GUI dialogs:
+\begin{itemize}
+    \item QSO logbook with filtering, import/export, and quick save of last exchange.
+    \item Net control mode with check-in tracking and session export.
+    \item Repeater directory with memory-card summaries.
+    \item Propagation and grayline helper functions.
+    \item Contest assistant with serial tracking and duplicate warning.
+    \item QSL and award progress tracking.
+\end{itemize}
+
+\subsection{Morse and Audio Subsystem}
+The Morse/audio module includes:
+\begin{itemize}
+    \item text-to-Morse and Morse-to-text conversion,
+    \item offline text-to-speech WAV synthesis (pyttsx3),
+    \item offline WAV-to-text transcription (Vosk),
+    \item basic waveform-level warnings for clipping/noise/low-level input.
+\end{itemize}
+
+Validation checks enforce mono 16-bit PCM WAV constraints to reduce transcription failure modes.
+
+\section{Implementation}
+The implementation is written in Python with a desktop GUI built on Tkinter \cite{tkinterdocs}. Offline speech support uses pyttsx3 \cite{pyttsx3} and Vosk \cite{vosk}. Table~\ref{tab:modules} summarizes key modules.
+
+\begin{table}[htbp]
+\caption{Primary Software Modules}
+\label{tab:modules}
+\centering
+\begin{tabular}{ll}
+\toprule
+Module & Responsibility \\
+\midrule
+main.py & Application bootstrap and environment loading \\
+chatbot.py & Query routing, intent-based response handling \\
+gui.py & Desktop interface and toolkit dialogs \\
+knowledge.py / nlp.py & Local knowledge base and intent extraction \\
+morse\_audio.py & Morse conversion and offline audio utilities \\
+qso\_logbook.py & Persistent QSO storage and filters \\
+net\_control.py & Net session lifecycle and check-ins \\
+contest\_assistant.py & Contest contact workflow and duplicate checks \\
+qsl\_awards.py & QSL status and award progress \\
+propagation.py & Band recommendation support logic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dependency footprint is intentionally small for portability. Core optional packages include pyttsx3 and vosk, with drag-and-drop support available through tkinterdnd2 when installed.
+
+\section{Evaluation Methodology}
+\subsection{Research Questions}
+We propose the following evaluation questions:
+\begin{itemize}
+    \item RQ1: How accurately does local intent handling map operator requests to domain-correct responses?
+    \item RQ2: Does the local-first design preserve useful functionality under no-network conditions?
+    \item RQ3: Are integrated toolkit features efficient for typical operating workflows compared with separate tools?
+\end{itemize}
+
+\subsection{Protocol}
+A reproducible evaluation can include:
+\begin{enumerate}
+    \item Functional tests of intent categories and toolkit operations using automated unit tests.
+    \item Scenario-based tasks (e.g., contest logging, net control, regional rules lookup) with completion time and error counts.
+    \item Offline mode trials with cloud access disabled, measuring feature coverage retained.
+    \item Audio transcription checks across clean/noisy WAV samples with and without warnings.
+\end{enumerate}
+
+The current artifact includes automated tests spanning chatbot logic, Morse/audio utilities, operations toolkit features, and logbook persistence.
+
+\subsection{Metrics}
+Recommended metrics are intent correctness, median response time, task completion rate, duplicate-contact prevention rate in contest mode, and user-reported workload (e.g., NASA-TLX). Table~\ref{tab:metrics} provides a results template.
+
+\begin{table}[htbp]
+\caption{Preliminary Results from the Current Implementation}
+\label{tab:metrics}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Metric & Local Mode & Local+Cloud \\
+\midrule
+Automated tests passed & 31/31 & 31/31 \\
+Median response latency (ms) & 0.003 & N/A \\
+P95 response latency (ms) & 0.231 & N/A \\
+P99 response latency (ms) & 0.355 & N/A \\
+Task completion rate (user study) & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Latency values were measured over 1,600 local queries (8 representative prompts repeated 200 times) on the development environment using high-resolution wall-clock timing.
+
+\section{Preliminary Results}
+The test suite completed successfully with 31 of 31 tests passing, indicating stable behavior for covered modules. In local deterministic mode, measured response latency was sub-millisecond at the median and below 1 ms at the 99th percentile for the benchmarked prompt set. These initial findings support feasibility for interactive use during on-air operation where immediate turnaround is preferred.
+
+The present results are limited to developer-side benchmarking and automated validation. Full comparative evaluation against alternative toolchains, and controlled operator studies with workload scoring, remain future steps.
+
+\section{Discussion}
+The system highlights a practical tradeoff for domain assistants: deterministic local pipelines offer transparency and robustness for frequent intents, while optional generative fallback improves breadth for rare or open-ended queries. This hybrid strategy is especially suitable for radio operation, where reliability and procedural consistency are important.
+
+Current limitations include constrained local language understanding scope, lack of integrated RF hardware telemetry, and the need for broader user studies across operator experience levels and regions.
+
+\subsection{Threats to Validity}
+Internal validity is limited by benchmark scope: latency was measured on a curated set of prompts and may differ for larger knowledge bases or slower systems. External validity is limited because no multi-site field trial is yet included. Construct validity for usability is currently incomplete until user workload and task-completion studies are finalized.
+
+\section{Conclusion and Future Work}
+This paper presented a local-first intelligent assistant for amateur radio operation that combines conversational guidance with operational tooling in a unified desktop application. The architecture demonstrates that privacy-preserving, resilient support can be achieved using lightweight Python components and modular design.
+
+Future work includes multilingual expansion, adaptive recommendation from historical operator behavior, integration with live propagation APIs and rig control interfaces, and longitudinal field studies during real nets and contests.
+
+\balance
+
+\section*{Acknowledgment}
+Replace this section with funding and contributor acknowledgments as needed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

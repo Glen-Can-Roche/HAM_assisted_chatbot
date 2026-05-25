@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+rag_index.json
+.venv/
+*.log
+*.wav
+qso_logbook.json
+net_sessions.json
+contest_sessions.json
+repeaters.json
+qsl_records.json
+rag_docs_ocr/

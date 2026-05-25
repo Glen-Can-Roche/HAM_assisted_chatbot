@@ -1,0 +1,175 @@
+{
+  "common": [
+    "Operate only within bands and modes authorized by your license class.",
+    "Always identify with your callsign at required intervals.",
+    "Do not transmit music, profanity, or encrypted messages where prohibited.",
+    "Prioritize emergency and safety traffic when heard."
+  ],
+  "regions": {
+    "default": {
+      "rules": [
+        "Confirm your local regulator's current band plan before transmitting."
+      ]
+    },
+    "in": {
+      "rules": [
+        "Follow current WPC licensing terms, conditions, and station operating permissions for amateur radio in India.",
+        "Operate only within frequency segments and emission types authorized for your Indian amateur license grade.",
+        "If unsure about a rule, pause operation and verify with latest WPC notices, license terms, and trusted national society guidance.",
+        "Operate with courtesy, technical competence, and public-service spirit to represent Indian amateur radio responsibly."
+      ],
+      "categories": {
+        "Licensing and Authorization": [
+          "Keep station license and authorization documents available and up to date.",
+          "Use your assigned callsign exactly as issued with correct prefix and suffix.",
+          "Operate only from locations and station classes permitted by your authorization.",
+          "Verify privileges before operating newly added modes or bands.",
+          "Do not operate under another operator's callsign unless regulations explicitly permit supervised operation.",
+          "Use special-event or temporary identifiers only when properly approved.",
+          "Confirm current validity if your authorization has renewal or update requirements.",
+          "Avoid acting outside the stated scope of your license grade.",
+          "Keep contact information current with regulator records where required.",
+          "Respect any special conditions attached to your individual station authorization."
+        ],
+        "On-Air Conduct and Identification": [
+          "Identify at start and end of contact and at reasonable intervals during long QSOs.",
+          "Use phonetics in noisy or weak-signal conditions for clarity.",
+          "Avoid prolonged calling on busy calling frequencies; shift to a working frequency.",
+          "Listen before transmitting and ask if frequency is in use.",
+          "Avoid profanity, harassment, and inflammatory language.",
+          "Use concise overs and avoid monopolizing shared channels.",
+          "Keep courteous tone during disagreements or interference incidents.",
+          "Acknowledge break-in requests promptly when safe to do so.",
+          "Avoid transmitting rumors or unverified emergency information.",
+          "Represent amateur radio as a public-service and technical community."
+        ],
+        "Band Planning and Mode Discipline": [
+          "Follow widely adopted Indian band plans to reduce mode conflicts.",
+          "Keep digital and voice activity within expected sub-band usage.",
+          "Do not transmit out of band even momentarily during tuning.",
+          "Use narrowest practical occupied bandwidth for current task.",
+          "Avoid tuning carriers on active frequencies; tune off-frequency into a dummy load when possible.",
+          "Check frequency accuracy before calling CQ.",
+          "Leave room around weak-signal activity and established nets.",
+          "Avoid calling over existing QSO pairs or pileups.",
+          "Shift frequency when interference persists and alternatives exist.",
+          "Use published repeater input/output and tone settings correctly."
+        ],
+        "Power and Technical Emissions": [
+          "Use minimum power necessary for reliable communications.",
+          "Avoid overdriving microphone gain, compressors, and digital interfaces.",
+          "Check modulation quality and occupied bandwidth routinely.",
+          "Keep transmit chain linear to prevent splatter and adjacent-channel interference.",
+          "Use harmonic filtering and clean grounding in multiband setups.",
+          "Inspect coax, connectors, and SWR before high-power operation.",
+          "Monitor temperature and duty cycle during long digital transmissions.",
+          "Do not transmit with unstable oscillators or drifting VFO calibration.",
+          "Use proper power supplies and RF choke practices to reduce RF feedback.",
+          "Record technical issues and corrective actions for recurring station faults."
+        ],
+        "Safety and Installation": [
+          "Maintain safe antenna clearance from power lines and public spaces.",
+          "Secure masts, guy lines, and rooftop access points.",
+          "Use lightning protection and disconnect procedures during storms.",
+          "Respect RF exposure guidance for antenna placement and operating power.",
+          "Use proper earthing and bonding for station safety.",
+          "Label hazardous areas and high-RF zones where needed.",
+          "Use weather-rated hardware for outdoor mounting reliability.",
+          "Inspect tower or mast structures periodically for corrosion and stress.",
+          "Keep emergency shutdown access clear near station equipment.",
+          "Prioritize personal and bystander safety over completing a contact."
+        ],
+        "Emergency and Disaster Communications": [
+          "Always yield frequency to distress or urgent safety traffic.",
+          "Use short, clear, and acknowledged message formats in emergency nets.",
+          "Pass only verified facts; mark unconfirmed information clearly.",
+          "Follow net control instructions without unnecessary commentary.",
+          "Keep tactical and formal message content distinct and traceable.",
+          "Avoid non-essential transmissions on activated emergency channels.",
+          "Log time, source, destination, and message status for accountability.",
+          "Use backup power and portable antennas when infrastructure is degraded.",
+          "Coordinate with recognized local emergency communication groups.",
+          "De-escalate rumor propagation by requesting message confirmation before relaying."
+        ],
+        "Repeater and VHF/UHF Practice": [
+          "Pause between transmissions to allow priority break-ins.",
+          "Use courtesy tones and local repeater etiquette guidance.",
+          "Avoid unnecessary kerchunking and long idle key-downs.",
+          "Use simplex for nearby stations when repeater coverage is not required.",
+          "Keep check-ins concise during nets and high traffic periods.",
+          "Announce portable/mobile status when relevant to signal variation.",
+          "Avoid linking and remote-control misuse on shared repeater systems.",
+          "Do not intentionally trigger timeout timers.",
+          "Coordinate frequency changes cleanly when moving to simplex.",
+          "Respect repeater trustee and club operating policies."
+        ],
+        "Digital and Data Operation": [
+          "Ensure UTC clock synchronization before weak-signal digital operation.",
+          "Confirm software mode, audio levels, and CAT control before transmitting.",
+          "Keep digital signals centered and stable inside accepted sub-bands.",
+          "Avoid excessive duty cycle that may overheat equipment.",
+          "Test macros for correctness to prevent accidental false reports.",
+          "Use appropriate spacing and offsets to avoid overlap in crowded windows.",
+          "Avoid automated transmissions without supervision where not permitted.",
+          "Review logs for duplicate or incorrect decodes before uploads.",
+          "Use plain language coordination before shifting to digital activity frequencies.",
+          "Stop transmitting immediately when technical malfunction creates wideband interference."
+        ],
+        "Portable and Mobile Operations": [
+          "Obtain landowner or authority permission before portable setup.",
+          "Prioritize road safety and hands-free practices while mobile.",
+          "Use safe cable routing in vehicles to avoid control interference.",
+          "Avoid obstructing public pathways with temporary antennas.",
+          "Carry basic safety kit for field operation including first-aid and weather protection.",
+          "Use efficient exchange format during activation pileups.",
+          "Respect protected areas and local environmental restrictions.",
+          "Plan fallback frequencies in case of local QRM.",
+          "Verify battery and RF connector integrity before field deployment.",
+          "Leave site clean and remove all temporary hardware after operations."
+        ],
+        "Logging and Compliance": [
+          "Maintain useful operating logs with UTC, frequency, mode, and callsign details.",
+          "Keep contest and event logs accurate for verification and awards.",
+          "Document interference events with time and frequency for troubleshooting.",
+          "Retain records of major station configuration changes.",
+          "Cross-check key contacts before submitting to logbook services.",
+          "Use consistent UTC date rollover handling for late-night operation.",
+          "Protect log integrity with periodic backups.",
+          "Avoid publishing sensitive personal information in public log comments.",
+          "Use clear notation for portable, mobile, and special event operation.",
+          "Keep compliance records organized for quick reference."
+        ],
+        "Interference Resolution and Community Practice": [
+          "When interference is reported, reduce power and verify station cleanliness first.",
+          "Work cooperatively with neighbors and other operators to resolve TVI/BCI concerns.",
+          "Use filters, ferrites, and better grounding before escalating complaints.",
+          "Avoid accusatory language while diagnosing shared-channel issues.",
+          "Coordinate with local clubs for technical assistance and peer review.",
+          "Promote mentoring for newer operators on proper operating standards.",
+          "Support inclusive and respectful on-air community behavior.",
+          "Encourage accurate signal reporting and transparent technical feedback.",
+          "Treat shared spectrum as cooperative infrastructure, not private property.",
+          "Escalate persistent malicious interference through proper channels with documented evidence."
+        ]
+      }
+    },
+    "us": {
+      "rules": [
+        "Follow current FCC Part 97 requirements for US amateur operators.",
+        "Use only sub-bands and emission types permitted for your US license class."
+      ]
+    },
+    "eu": {
+      "rules": [
+        "Follow national authority rules and CEPT recommendations where applicable.",
+        "Use your country's amateur band plan and local power limits."
+      ]
+    },
+    "uk": {
+      "rules": [
+        "Follow Ofcom amateur licence terms and the RSGB band plan guidance.",
+        "Operate within your UK licence privileges, including power and mode limits."
+      ]
+    }
+  }
+}
